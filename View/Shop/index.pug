@@ -1,0 +1,21 @@
+extends ../Layouts/main-layout
+block style 
+    link(rel="stylesheet", href="/css/shop.css")
+    link(rel="stylesheet", href="/css/add-product.css")
+block content    
+            h1 Our Products
+            if products.length > 0
+                ul.products-list
+                    each product in products
+                        li.product-card
+                            img.product-image(src=product.imageUrl, alt=product.title)
+                            .product-info
+                                h2.product-title #{product.title}
+                                p.product-description #{product.description}
+                                .product-footer
+                                    span.product-price $#{product.price}
+                                    a.btn.btn-primary(href=`/shop/product/${product.id}`) Details
+                                    form(action=`/shop/add-to-cart/${product.id}`, method="POST")
+                                        button(type="submit").add-to-cart Add to Cart
+            else
+                p.no-products No products found. Please add some products.

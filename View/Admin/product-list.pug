@@ -1,0 +1,22 @@
+extends ../Layouts/main-layout
+block style 
+    link(rel="stylesheet", href="/css/shop.css")
+    link(rel="stylesheet", href="/css/add-product.css")
+block content     
+            h1 Our Products
+            if products.length > 0
+                ul.products-list
+                    each product in products
+                        li.product-card
+                            img.product-image(src=product.imageUrl, alt=product.title)
+                            .product-info
+                                h2.product-title #{product.title}
+                                p.product-description #{product.description}
+                                .product-footer
+                                    span.product-price $#{product.price}
+                                    form(action=`/admin/edit-product/${product.id}`)
+                                        button.edit Edit 
+                                    form(method="POST" action=`/admin/delete-product/${product.id}`)
+                                        button.delete Delete 
+            else
+                p.no-products No products found. Please add some products.

@@ -1,0 +1,23 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title #{title}
+        link(rel="stylesheet" href="/css/add-product.css")
+        block style
+    body
+        header
+            nav
+                ul
+                    li
+                        a(href="/shop") Shop
+                    li 
+                        a(href="/shop/cart") Cart
+                    li 
+                        a(href="/shop/orders") Orders
+                    li
+                        a(href="/admin/add-product") Add Product
+                    li 
+                        a(href="/admin/product-list") Admin Products
+        block content

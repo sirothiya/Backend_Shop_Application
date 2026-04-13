@@ -1,0 +1,29 @@
+extends ../Layouts/main-layout
+block style 
+    link(rel="stylesheet", href="/css/shop.css")
+    link(rel="stylesheet", href="/css/order.css")
+block content
+    .orders-container
+        h1 Your Orders
+        if orders.length === 0
+            .no-orders
+                p You have no orders yet. Start shopping to place your first order!
+                a(href="/shop") Browse Products
+        else
+            each order in orders
+                .order-card
+                    .order-header
+                        h2 Order ##{order.id}
+                        .order-date Ordered on #{new Date(order.createdAt).toLocaleDateString()}
+                    .order-items
+                        each product in order.products
+                            .order-item
+                                .item-details
+                                    h3= product.title
+                                    .item-meta
+                                        span Quantity: #{product.orderItem.quantity}
+                                        span Price: $#{product.price.toFixed(2)}
+                                .item-total $#{(product.price * product.orderItem.quantity).toFixed(2)}
+                    .order-footer
+                        .order-total
+                            strong Total: $#{order.products.reduce((sum, product) => sum + (product.price * product.orderItem.quantity), 0).toFixed(2)}

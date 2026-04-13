@@ -1,0 +1,35 @@
+extends ../Layouts/main-layout
+
+block style 
+    link(rel="stylesheet", href="/css/shop.css")
+    link(rel="stylesheet", href="/css/cart.css")
+
+block content
+    h1 Your Cart
+
+    if products.length === 0
+        .empty-cart
+            h2 Your Cart is Empty 😕
+            p Browse our products and add items to your cart.
+            a.btn(href="/shop") Shop Now
+
+    else
+        .cart-container
+            each item in products
+                .cart-item
+                    .item-info
+                        img.product-image(src=item.imageUrl,alt=item.title)
+                        h3 #{item.title}
+                        p Price: $#{item.price}
+                        p Quantity: #{item.cartItem.quantity}
+                    .item-total
+                        span $#{item.price * item.cartItem.quantity}
+                        form(action=`/shop/delete-cart-item/${item.id}`,method="POST") 
+                            button.delete Delete
+
+            .cart-summary
+                h2 Total: $#{totalPrice}
+                form(action="/shop/create-order",method="POST")
+                    button.checkout-btn Checkout
+
+    

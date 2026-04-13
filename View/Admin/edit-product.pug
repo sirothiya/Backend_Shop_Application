@@ -1,0 +1,13 @@
+extends ../Layouts/main-layout
+block style 
+    link(rel="stylesheet",href="/css/add-product.css")
+block content
+    main
+            h1 Add New Product
+            form(method="post" action=editing?`/admin/edit-product`:`/admin/add-product`)
+                input(type="text" name="title" placeholder="Product Title" required value=editing?`${product.title}`:"")
+                input(type="number" name="price" placeholder="Product Price" step="0.01" required value=editing?`${product.price}`:"")
+                textarea(name="description" placeholder="Product Description" rows="4" required ) #{editing? product.description : ""}
+                input(type="url" name="image" placeholder="Product Image URL (optional)" value=editing?`${product.imageUrl}`:"")
+                input(type="hidden" name="id" value=editing?`${product.id}`:null)
+                button(type="submit") #{editing ? "Update Product":"Add Product"}
